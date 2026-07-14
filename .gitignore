@@ -1,0 +1,9 @@
+# Build output
+cmake-build-*/
+build/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store

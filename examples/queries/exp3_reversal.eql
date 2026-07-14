@@ -1,0 +1,28 @@
+// Experiment 3: Price reversal — sharp drop (close < open * 0.95) followed by recovery (close > open)
+event Candle {
+    start_time: u64
+    end_time: u64
+    open: f64
+    high: f64
+    low: f64
+    close: f64
+    volume: f64
+}
+
+pattern price_reversal (C1) -> Candle {
+    rule r1 {
+        Seq: [
+            C1->Candle.close < C1->Candle.open,
+            C1->Candle.close > C1->Candle.open
+        ]
+    }
+    rule r2 {
+        Seq: [
+            C1->Candle.volume > 1500000,
+            C1->Candle.volume > 1500000
+        ]
+    }
+}
+
+LOAD "examples/data/ALPHA.csv" as ALPHA
+FIND price_reversal IN (C1: ALPHA) [1672617600:1703980800]

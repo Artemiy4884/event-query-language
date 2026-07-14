@@ -1,0 +1,21 @@
+// Experiment 5b: Same-day cross-channel condition — exercises the engine's
+// cartesian-product multi-channel step (a single rule referencing two
+// channel parameters at once), rather than the sequential Seq case.
+event Level {
+    start_time: u64
+    end_time: u64
+    open: f64
+    close: f64
+}
+
+pattern same_day_risk_off (C1, C2) -> Level {
+    rule r1 {
+        C1->Level.close < C1->Level.open and
+        C2->Level.close > C2->Level.open and
+        C1->Level.start_time == C2->Level.start_time
+    }
+}
+
+LOAD "examples/data/SP500_real.csv" as SP500
+LOAD "examples/data/VIX_real.csv" as VIX
+FIND same_day_risk_off IN (C1: SP500, C2: VIX) [1752192000:1783641600]

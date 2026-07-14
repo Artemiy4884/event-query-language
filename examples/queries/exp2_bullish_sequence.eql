@@ -1,0 +1,23 @@
+// Experiment 2: Three-step bullish sequence — three consecutive rising closes
+event Candle {
+    start_time: u64
+    end_time: u64
+    open: f64
+    high: f64
+    low: f64
+    close: f64
+    volume: f64
+}
+
+pattern bullish_trend (C1) -> Candle {
+    rule r1 {
+        Seq: [
+            C1->Candle.close > C1->Candle.open,
+            C1->Candle.close > C1->Candle.open,
+            C1->Candle.close > C1->Candle.open
+        ]
+    }
+}
+
+LOAD "examples/data/ALPHA.csv" as ALPHA
+FIND bullish_trend IN (C1: ALPHA) [1672617600:1703980800]

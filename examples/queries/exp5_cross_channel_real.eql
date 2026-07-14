@@ -1,0 +1,22 @@
+// Experiment 5: Cross-channel correlation on real market data — an S&P 500
+// down-day followed by a VIX up-day within the same trading day, the
+// textbook equity/volatility negative-correlation signal.
+event Level {
+    start_time: u64
+    end_time: u64
+    open: f64
+    close: f64
+}
+
+pattern risk_off_signal (C1, C2) -> Level {
+    rule r1 {
+        Seq: [
+            C1->Level.close < C1->Level.open,
+            C2->Level.close > C2->Level.open
+        ] WITHIN 86400
+    }
+}
+
+LOAD "examples/data/SP500_real.csv" as SP500
+LOAD "examples/data/VIX_real.csv" as VIX
+FIND risk_off_signal IN (C1: SP500, C2: VIX) [1752192000:1783641600]

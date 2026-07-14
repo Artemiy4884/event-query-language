@@ -1,0 +1,23 @@
+// Experiment 4 (WITHIN modification): bullish trend completing within 5 days
+event Candle {
+    start_time: u64
+    end_time: u64
+    open: f64
+    high: f64
+    low: f64
+    close: f64
+    volume: f64
+}
+
+pattern tight_bullish (C1) -> Candle {
+    rule r1 {
+        Seq: [
+            C1->Candle.close > C1->Candle.open,
+            C1->Candle.close > C1->Candle.open,
+            C1->Candle.close > C1->Candle.open
+        ] WITHIN 432000
+    }
+}
+
+LOAD "examples/data/ALPHA.csv" as ALPHA
+FIND tight_bullish IN (C1: ALPHA) [1672617600:1703980800]

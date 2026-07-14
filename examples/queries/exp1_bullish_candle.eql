@@ -1,0 +1,19 @@
+// Experiment 1: Single-step filter — find all bullish candles (close > open)
+event Candle {
+    start_time: u64
+    end_time: u64
+    open: f64
+    high: f64
+    low: f64
+    close: f64
+    volume: f64
+}
+
+pattern bullish_candle (C1) -> Candle {
+    rule r1 {
+        C1->Candle.close > C1->Candle.open
+    }
+}
+
+LOAD "examples/data/ALPHA.csv" as ALPHA
+FIND bullish_candle IN (C1: ALPHA) [1672617600:1703980800]
